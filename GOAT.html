@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GOAT — Grand Origine Auvergne Trail | Site fusionné (contraste élevé)</title>
+  <meta name="description" content="GOAT Trail : 3, 15, 25, 43, 63 km, relais, kids. Infos pratiques, dossards, sécurité, live Twitch, présentations détaillées, images intégrées." />
+  <style>
+    :root{
+      --bg:#0a0c0f; --panel:#10151b; --panel-2:#0d141b;
+      --muted:#cbd5e1; --text:#f8fafc; --heading:#4ade80; --accent:#22c55e; --accent-2:#a7f3d0;
+      --radius:16px; --radius-sm:10px; --shadow:0 12px 36px rgba(0,0,0,.4);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;background:linear-gradient(180deg,#0a0c0f,#0e1520 40%,#0a0c0f 100%);color:var(--text)}
+    a{color:var(--heading)} a:hover{opacity:.9}
+    img{max-width:100%;height:auto}
+    .container{width:min(1120px,100%);padding:0 20px;margin:0 auto}
+    header{position:sticky;top:0;z-index:50;background:rgba(10,12,15,.92);backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid #1e2a38}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+    nav ul{display:flex;align-items:center;gap:18px;margin:0;padding:0;list-style:none}
+.logo img{
+  height:48px;
+  width:auto;
+  display:block;
+}
+.logo{
+  display:flex;
+  align-items:center;
+}
+    nav a{display:block;padding:10px 12px;border-radius:999px;text-decoration:none;color:var(--text)}
+    nav a.cta{background:var(--heading);color:#052814;font-weight:800}
+    .hero{position:relative;isolation:isolate;padding:0 0 32px}
+    .hero-visual{position:relative;width:100%;height:280px;border-bottom:1px solid #1e2a38;background:var(--panel-2)}
+    .hero .inner{padding:24px 0 0}
+    .hero h1{font-size:clamp(28px,4vw,46px);line-height:1.1;margin:0 0 8px;color:var(--heading);text-shadow:0 2px 8px rgba(0,0,0,.35)}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #1e2a38;border-radius:999px;background:rgba(16,21,27,.6);color:var(--muted)}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 0}
+    .cta{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;border:1px solid #1e2a38;background:var(--panel);text-decoration:none;color:var(--text);box-shadow:var(--shadow)}
+    .cta.primary{background:var(--heading);color:#04170e;font-weight:800}
+    .panels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0}
+    .panel{background:linear-gradient(180deg,#111821,#0c1219);border:1px solid #1f2a3a;border-radius:var(--radius);padding:18px}
+    .panel h3{margin:0 0 8px;color:var(--heading)}
+    .section{padding:40px 0}
+    .section h2{font-size:clamp(22px,3.2vw,32px);margin:0 0 14px;color:var(--heading)}
+    .meta{color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:linear-gradient(180deg,#121926,#0c1117);border:1px solid #203043;border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden}
+    .card figure{margin:0}
+    .card img{display:block;width:100%;height:160px;object-fit:cover;border-bottom:1px solid #1e2633}
+    .card .inner{padding:16px;display:flex;flex-direction:column;gap:10px}
+    .card h3{margin:0;color:var(--text)}
+    .tag{display:inline-block;padding:4px 10px;border-radius:999px;background:#052e1d;color:#d1fae5;border:1px solid #134e35;font-weight:700}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
+    .info-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .info{background:linear-gradient(180deg,#121926,#0c1117);border:1px solid #203043;border-radius:var(--radius);padding:16px}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .thumb{border-radius:10px;overflow:hidden;border:1px solid #203040}
+    .thumb img{display:block;width:100%;height:100px;object-fit:cover}
+    .courses-pres{background:#0b0f14;border-top:1px solid #1e2530;padding:12px 0 40px}
+    .course{border:1px solid #1e2530;border-radius:16px;margin:16px 0;background:linear-gradient(180deg,#111821,#0d131a);padding:14px}
+    .course header h3{margin:0 0 6px;color:var(--text)}
+    .course-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:center}
+    .course-profile img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #1e2633}
+    .btn{display:inline-block;margin:6px 8px 0 0;padding:10px 14px;border-radius:10px;border:1px solid #1e2530;background:#141a22;color:var(--text);text-decoration:none}
+    footer{padding:40px 0 60px;color:var(--muted)}
+    @media (max-width:980px){.panels{grid-template-columns:1fr} .cards{grid-template-columns:1fr 1fr} .info-list{grid-template-columns:1fr} .gallery{grid-template-columns:repeat(3,1fr)} .course-grid{grid-template-columns:1fr}}
+    @media (max-width:720px){.cards{grid-template-columns:1fr} .gallery{grid-template-columns:repeat(2,1fr)} nav ul{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a href="#evenement" class="logo" aria-label="Retour à l'accueil GOAT Trail">
+      <img src="logo-goat.png" alt="Logo GOAT Trail">
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#evenement">L'événement</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#presentations">Présentations</a></li>
+        <li><a href="#infos">Infos pratiques</a></li>
+        <li><a href="#live">Live</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="cta cta primary" href="#inscription">S'inscrire</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <section class="hero" id="evenement">
+    <div class="hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 1200 300" width="100%" height="100%" preserveAspectRatio="none" role="img" aria-label="Illustration montagnes Auvergne">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#11202b"/>
+            <stop offset="100%" stop-color="#0b0f14"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#113a30"/>
+            <stop offset="100%" stop-color="#0c1a15"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="1200" height="300" fill="url(#g1)"/>
+        <path d="M0 220 L120 190 L200 210 L280 170 L370 210 L460 160 L560 210 L650 175 L760 210 L860 160 L960 210 L1060 180 L1200 210 L1200 300 L0 300 Z" fill="#0e2a22"/>
+        <path d="M0 240 L140 210 L240 230 L320 190 L420 230 L520 200 L600 235 L720 200 L820 235 L940 190 L1040 230 L1200 205 L1200 300 L0 300 Z" fill="url(#g2)" opacity="0.9"/>
+        <circle cx="980" cy="70" r="30" fill="#d9fbec" opacity="0.2"/>
+      </svg>
+    </div>
+    <div class="container inner">
+      <span class="badge">Contraste élevé • Images intégrées</span>
+      <h1>GOAT — Grand Origine Auvergne Trail · Édition 2026</h1>
+      <p class="meta">Authenticité, éco‑responsabilité, inclusion, innovation. Distances 3 → 63 km + relais 2×21,5 + Kids Obstacles. <strong>2027 : Ultra de nuit + relais.</strong></p>
+      <div class="cta-row">
+        <a class="cta primary" href="#inscription">S'inscrire</a>
+        <a class="cta" href="#courses">Voir les parcours</a>
+        <a class="cta" href="#infos">Dossards & sécurité</a>
+      </div>
+      <div class="panels" role="list">
+        <div class="panel" role="listitem"><h3>📅 Date</h3><p>Dimanche 7 juin 2026</p><div id="countdown" aria-live="polite" class="meta"></div></div>
+        <div class="panel" role="listitem"><h3>📍 Lieu</h3><p>Puy‑de‑Dôme (Auvergne)</p><p class="meta">Parkings, navettes, zones spectateurs détaillés plus bas.</p></div>
+        <div class="panel" role="listitem"><h3>✅ Valeurs</h3><p>Nature, charte coureur, ravitos responsables, inclusif, sécurité.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="courses">
+    <div class="container">
+      <h2>Les courses 2026</h2>
+      <p class="meta">Nouveautés : <strong>63 km</strong>, <strong>relais 2×21,5 km</strong>, format <strong>25 km</strong> (20–30 km) et <strong>Kids Obstacles</strong>. 2027 : Ultra de nuit + relais.</p>
+      <div class="cards" id="parcours">
+        
+    <article class="card">
+      <figure><img alt="Parcours 3 km" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMTUwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgxNTAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPjMga208L3RleHQ+CiAgICA8L3N2Zz4="></figure>
+      <div class="inner">
+        <span class="tag">3 km</span>
+        <h3>Parcours 3 km</h3>
+        <p class="meta">D+ 80 m • Barrières : 1 h</p>
+        <p>Chemins roulants, idéal pour débuter.</p>
+        <div class="actions">
+          <a class="cta" href="#inscription">S'inscrire</a>
+          <a class="cta" href="#c3">Présentation</a>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="card">
+      <figure><img alt="Parcours 15 km" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMTYwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgxNjAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPjE1IGttPC90ZXh0PgogICAgPC9zdmc+"></figure>
+      <div class="inner">
+        <span class="tag">15 km</span>
+        <h3>Parcours 15 km</h3>
+        <p class="meta">D+ 450 m • 3 h</p>
+        <p>Variante vallonnée, vues sur les dômes.</p>
+        <div class="actions">
+          <a class="cta" href="#inscription">S'inscrire</a>
+          <a class="cta" href="#c15">Présentation</a>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="card">
+      <figure><img alt="Parcours 25 km" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMTcwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgxNzAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPjI1IGttPC90ZXh0PgogICAgPC9zdmc+"></figure>
+      <div class="inner">
+        <span class="tag">25 km</span>
+        <h3>Parcours 25 km</h3>
+        <p class="meta">D+ 900 m • 5 h</p>
+        <p>Format intermédiaire (20–30 km), exigeant et accessible.</p>
+        <div class="actions">
+          <a class="cta" href="#inscription">S'inscrire</a>
+          <a class="cta" href="#c25">Présentation</a>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="card">
+      <figure><img alt="Parcours 43 km" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMTgwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgxODAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPjQzIGttPC90ZXh0PgogICAgPC9zdmc+"></figure>
+      <div class="inner">
+        <span class="tag">43 km</span>
+        <h3>Parcours 43 km</h3>
+        <p class="meta">D+ 1 800 m • 9 h</p>
+        <p>Crêtes, singles, parcours signature.</p>
+        <div class="actions">
+          <a class="cta" href="#inscription">S'inscrire</a>
+          <a class="cta" href="#c43">Présentation</a>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="card">
+      <figure><img alt="Parcours Relais" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMTkwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgxOTAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPlJlbGFpcyAyw5cyMSw1PC90ZXh0PgogICAgPC9zdmc+"></figure>
+      <div class="inner">
+        <span class="tag">Relais 2 × 21,5 km</span>
+        <h3>Parcours Relais</h3>
+        <p class="meta">Zones de passage balisées</p>
+        <p>Deux coureurs, deux semi nature.</p>
+        <div class="actions">
+          <a class="cta" href="#inscription">S'inscrire</a>
+          <a class="cta" href="#crelais">Présentation</a>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="card">
+      <figure><img alt="Parcours 63 km" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMjAwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgyMDAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPjYzIGttPC90ZXh0PgogICAgPC9zdmc+"></figure>
+      <div class="inner">
+        <span class="tag">63 km Ultra Light</span>
+        <h3>Parcours 63 km</h3>
+        <p class="meta">D+ 2 700 m • 12 h</p>
+        <p>Sections techniques, panoramas, ravitos renforcés.</p>
+        <div class="actions">
+          <a class="cta" href="#inscription">S'inscrire</a>
+          <a class="cta" href="#c63">Présentation</a>
+        </div>
+      </div>
+    </article>
+    
+
+    <article class="card">
+      <figure><img alt="Kids Obstacles" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMTMwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgxMzAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPktpZHMgT2JzdGFjbGVzPC90ZXh0PgogICAgPC9zdmc+"></figure>
+      <div class="inner">
+        <span class="tag">Kids</span>
+        <h3>Kids Obstacles</h3>
+        <p class="meta">Jeux gonflables encadrés</p>
+        <p>Initiation ludique à l'effort pour enfants.</p>
+        <div class="actions">
+          <a class="cta" href="#inscription">S'inscrire</a>
+          <a class="cta" href="#ckids">Présentation</a>
+        </div>
+      </div>
+    </article>
+    
+      </div>
+      <div class="info" style="margin-top:16px">
+        <strong style="color:var(--heading)">🔭 2027 — Ultra de nuit + relais</strong>
+        <p class="meta">Pré‑inscriptions dès septembre 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="infos">
+    <div class="container">
+      <h2>Infos pratiques (maximisées)</h2>
+      <div class="info-list">
+        <div class="info">
+          <strong>🎫 Retrait des dossards</strong>
+          <ul class="meta">
+            <li><b>Où :</b> Halle des Sports de XXX, Avenue des Volcans, 63000 Clermont‑Ferrand</li>
+            <li><b>Quand :</b> Samedi 6 juin (14:00–19:00) • Dimanche 7 juin (05:00–08:30)</li>
+            <li><b>Documents :</b> Pièce d'identité + certificat/licence si requis</li>
+          </ul>
+        </div>
+        <div class="info">
+          <strong>🚑 Sécurité & numéro d'urgence</strong>
+          <ul class="meta">
+            <li>Numéro d'urgence (imprimé sur chaque dossard) : <b style="color:#fecaca">06 12 34 56 78</b></li>
+            <li>PC Sécurité : Tente « Médecins / Secours » (zone arrivée)</li>
+            <li>Points radio + serre‑file sur chaque course</li>
+          </ul>
+        </div>
+        <div class="info">
+          <strong>🚌 Accès & parkings</strong>
+          <ul class="meta">
+            <li>Parkings P1/P2 balisés (suivre « GOAT Parking »)</li>
+            <li>Navettes gare ⇄ village (toutes les 20 min, 05:30–08:30)</li>
+            <li>Racks vélos sécurisés</li>
+          </ul>
+        </div>
+        <div class="info">
+          <strong>🥤 Ravitaillements & écoresponsabilité</strong>
+          <ul class="meta">
+            <li>Ravitos tous les 8–12 km</li>
+            <li>Gobelet personnel obligatoire • Tri sélectif</li>
+            <li>Respect des zones sensibles & balisage</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="galerie">
+    <div class="container">
+      <h2>Galerie</h2>
+      <p class="meta">Aperçu visuel des parcours et de l'ambiance. Remplacez par vos photos officielles.</p>
+      <div class="gallery">
+        <figure class="thumb"><img alt="Vue parcours 1" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMTMwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgxMzAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPlBhcmNvdXJzIDE8L3RleHQ+CiAgICA8L3N2Zz4="></figure>
+<figure class="thumb"><img alt="Vue parcours 2" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMTQwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgxNDAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPlBhcmNvdXJzIDI8L3RleHQ+CiAgICA8L3N2Zz4="></figure>
+<figure class="thumb"><img alt="Vue parcours 3" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMTUwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgxNTAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPlBhcmNvdXJzIDM8L3RleHQ+CiAgICA8L3N2Zz4="></figure>
+<figure class="thumb"><img alt="Vue parcours 4" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMTYwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgxNjAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPlBhcmNvdXJzIDQ8L3RleHQ+CiAgICA8L3N2Zz4="></figure>
+<figure class="thumb"><img alt="Vue parcours 5" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMTcwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgxNzAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPlBhcmNvdXJzIDU8L3RleHQ+CiAgICA8L3N2Zz4="></figure>
+<figure class="thumb"><img alt="Vue parcours 6" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMTgwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgxODAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPlBhcmNvdXJzIDY8L3RleHQ+CiAgICA8L3N2Zz4="></figure>
+<figure class="thumb"><img alt="Vue parcours 7" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMTkwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgxOTAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPlBhcmNvdXJzIDc8L3RleHQ+CiAgICA8L3N2Zz4="></figure>
+<figure class="thumb"><img alt="Vue parcours 8" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMjAwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgyMDAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPlBhcmNvdXJzIDg8L3RleHQ+CiAgICA8L3N2Zz4="></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="live">
+    <div class="container">
+      <h2>📺 Live : retransmission sur site & Twitch</h2>
+      <p class="meta">Départs, passages clés, arrivée, interviews. Intégration simultanée sur le site et sur Twitch.</p>
+      <div style="position:relative;padding-top:56.25%">
+        <iframe
+          title="Twitch Live"
+          src="https://player.twitch.tv/?channel=CHANNEL&parent=localhost"
+          height="100%" width="100%" allowfullscreen
+          style="position:absolute;inset:0;border:1px solid #223;border-radius:12px"></iframe>
+      </div>
+      <p class="meta">Remplacez <code>CHANNEL</code> et ajoutez votre domaine dans <code>parent=</code>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="inscription">
+    <div class="container">
+      <h2>Inscriptions</h2>
+      <p>Choisissez votre course et validez en quelques clics. Paiement sécurisé.</p>
+      <div class="cards">
+        <div class="card">
+          <figure><img alt="Dossard individuel" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMjEwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgyMTAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPkRvc3NhcmQgaW5kaXZpZHVlbDwvdGV4dD4KICAgIDwvc3ZnPg=="></figure>
+          <div class="inner">
+            <h3>Dossard individuel</h3><p class="meta">3 / 15 / 25 / 43 / 63 km</p><a class="cta primary" href="#">S'inscrire</a>
+          </div>
+        </div>
+        <div class="card">
+          <figure><img alt="Relais 2x21,5" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMjIwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgyMjAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPlJlbGFpczwvdGV4dD4KICAgIDwvc3ZnPg=="></figure>
+          <div class="inner">
+            <h3>Relais 2 × 21,5</h3><p class="meta">Équipe de 2</p><a class="cta primary" href="#">S'inscrire</a>
+          </div>
+        </div>
+        <div class="card">
+          <figure><img alt="Kids Obstacles" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMjMwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgyMzAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPktpZHM8L3RleHQ+CiAgICA8L3N2Zz4="></figure>
+          <div class="inner">
+            <h3>Kids Obstacles</h3><p class="meta">Par tranches d'âge</p><a class="cta primary" href="#">S'inscrire</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section courses-pres" id="presentations">
+    <div class="container">
+      <h2>🎽 Présentations détaillées des courses</h2>
+      <p class="meta">Profils, barrières horaires, ravitaillements, matériel, GPX et notes spécifiques.</p>
+      
+    <section class="course" id="c3">
+      <header>
+        <h3>3 km Découverte</h3>
+        <p class="meta">3 km • D+ 80 m • Barrières : 1 h</p>
+      </header>
+      <div class="course-grid">
+        <div class="course-info">
+          <p><strong>Départ :</strong> Dimanche 09:00</p>
+          <p>Chemins roulants et ombragés. Idéal pour une première expérience trail, accessible aux ados accompagnés.</p>
+          <ul>
+            <li>Ravitaillements : tous les 8–12 km</li><li>Ravito final à l'arrivée</li>
+            <li>Matériel recommandé : eau 250 ml, coupe-vent léger</li>
+          </ul>
+          
+          <p class="buttons">
+            <a class="btn" href="#">Télécharger GPX</a>
+            <a class="btn" href="#reglement">Règlement</a>
+            <a class="btn" href="#roadbook">Roadbook PDF</a>
+          </p>
+        </div>
+        <div class="course-profile">
+          <img alt="Profil altimétrique — 3 km Découverte" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMjIwIiB2aWV3Qm94PSIwIDAgOTAwIDIyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSIzIGttIETDqWNvdXZlcnRlIOKAlCBwcm9maWwiPgogICAgICA8ZGVmcz4KICAgICAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNGFkZTgwIiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgICAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzIyYzU1ZSIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgICAgPC9saW5lYXJHcmFkaWVudD4KICAgICAgPC9kZWZzPgogICAgICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGIwZjE0Ii8+CiAgICAgIDxnIHN0cm9rZT0iIzI0MzA0MSIgc3Ryb2tlLXdpZHRoPSIxIj4KICAgICAgICA8bGluZSB4MT0iMjAiIHkxPSIyMDAiIHgyPSI4ODAiIHkyPSIyMDAiIC8+CiAgICAgICAgPGxpbmUgeDE9IjIwIiB5MT0iMjAiIHgyPSIyMCIgeTI9IjIwMCIgLz4KICAgICAgPC9nPgogICAgICA8cGF0aCBkPSJNIDIwLjAgMTUzLjAgTCAxNjMuMCAxMDkuNyBMIDMwNi4wIDEwMS45IEwgNDQ5LjAgMTQ4LjEgTCA1OTIuMCAxNzguNiBMIDczNS4wIDE3Ny4yIEwgODc4LjAgMTM3LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhZGU4MCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgICAgPHBhdGggZD0iTSAyMC4wIDE1My4wIEwgMTYzLjAgMTA5LjcgTCAzMDYuMCAxMDEuOSBMIDQ0OS4wIDE0OC4xIEwgNTkyLjAgMTc4LjYgTCA3MzUuMCAxNzcuMiBMIDg3OC4wIDEzNy4wIEwgODgwIDIwMCBMIDIwIDIwMCBaIiBmaWxsPSJ1cmwoI2xnKSIgb3BhY2l0eT0iMC45Ii8+CiAgICAgIDx0ZXh0IHg9Ijg4MCIgeT0iMzIiIGZpbGw9IiNjYmQ1ZTEiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIHRleHQtYW5jaG9yPSJlbmQiPjMga20gRMOpY291dmVydGUg4oCUIHByb2ZpbDwvdGV4dD4KICAgIDwvc3ZnPg==" />
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="course" id="c15">
+      <header>
+        <h3>15 km Nature</h3>
+        <p class="meta">15 km • D+ 450 m • Barrières : 3 h</p>
+      </header>
+      <div class="course-grid">
+        <div class="course-info">
+          <p><strong>Départ :</strong> Dimanche 08:30</p>
+          <p>Vallonné, alternance de pistes et singles, passages panoramiques sur les dômes.</p>
+          <ul>
+            <li>Ravitaillements : tous les 8–12 km</li><li>Ravito final à l'arrivée</li>
+            <li>Matériel recommandé : eau 500 ml, coupe-vent, sifflet</li>
+          </ul>
+          
+          <p class="buttons">
+            <a class="btn" href="#">Télécharger GPX</a>
+            <a class="btn" href="#reglement">Règlement</a>
+            <a class="btn" href="#roadbook">Roadbook PDF</a>
+          </p>
+        </div>
+        <div class="course-profile">
+          <img alt="Profil altimétrique — 15 km Nature" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMjIwIiB2aWV3Qm94PSIwIDAgOTAwIDIyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSIxNSBrbSBOYXR1cmUg4oCUIHByb2ZpbCI+CiAgICAgIDxkZWZzPgogICAgICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibGciIHgxPSIwIiB4Mj0iMCIgeTE9IjAiIHkyPSIxIj4KICAgICAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM0YWRlODAiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPgogICAgICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMjJjNTVlIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwYjBmMTQiLz4KICAgICAgPGcgc3Ryb2tlPSIjMjQzMDQxIiBzdHJva2Utd2lkdGg9IjEiPgogICAgICAgIDxsaW5lIHgxPSIyMCIgeTE9IjIwMCIgeDI9Ijg4MCIgeTI9IjIwMCIgLz4KICAgICAgICA8bGluZSB4MT0iMjAiIHkxPSIyMCIgeDI9IjIwIiB5Mj0iMjAwIiAvPgogICAgICA8L2c+CiAgICAgIDxwYXRoIGQ9Ik0gMjAuMCAxNTcuMCBMIDE2My4wIDExMy43IEwgMzA2LjAgMTAxLjkgTCA0NDkuMCAxNTcuMSBMIDU5Mi4wIDE4OS42IEwgNzM1LjAgMTc2LjIgTCA4NzguMCAxMjkuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGFkZTgwIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgICA8cGF0aCBkPSJNIDIwLjAgMTU3LjAgTCAxNjMuMCAxMTMuNyBMIDMwNi4wIDEwMS45IEwgNDQ5LjAgMTU3LjEgTCA1OTIuMCAxODkuNiBMIDczNS4wIDE3Ni4yIEwgODc4LjAgMTI5LjAgTCA4ODAgMjAwIEwgMjAgMjAwIFoiIGZpbGw9InVybCgjbGcpIiBvcGFjaXR5PSIwLjkiLz4KICAgICAgPHRleHQgeD0iODgwIiB5PSIzMiIgZmlsbD0iI2NiZDVlMSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9ImVuZCI+MTUga20gTmF0dXJlIOKAlCBwcm9maWw8L3RleHQ+CiAgICA8L3N2Zz4=" />
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="course" id="c25">
+      <header>
+        <h3>25 km Vallées</h3>
+        <p class="meta">25 km • D+ 900 m • Barrières : 5 h</p>
+      </header>
+      <div class="course-grid">
+        <div class="course-info">
+          <p><strong>Départ :</strong> Dimanche 08:00</p>
+          <p>Format intermédiaire (20–30 km). Sections techniques courtes et descentes rapides.</p>
+          <ul>
+            <li>Ravitaillements : tous les 8–12 km</li><li>Ravito final à l'arrivée</li>
+            <li>Matériel recommandé : 1 L d'eau, coupe-vent, alimentation solide (2 gels/barres)</li>
+          </ul>
+          
+          <p class="buttons">
+            <a class="btn" href="#">Télécharger GPX</a>
+            <a class="btn" href="#reglement">Règlement</a>
+            <a class="btn" href="#roadbook">Roadbook PDF</a>
+          </p>
+        </div>
+        <div class="course-profile">
+          <img alt="Profil altimétrique — 25 km Vallées" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMjIwIiB2aWV3Qm94PSIwIDAgOTAwIDIyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSIyNSBrbSBWYWxsw6llcyDigJQgcHJvZmlsIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJsZyIgeDE9IjAiIHgyPSIwIiB5MT0iMCIgeTI9IjEiPgogICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzRhZGU4MCIgc3RvcC1vcGFjaXR5PSIwLjM1Ii8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMyMmM1NWUiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDwvZGVmcz4KICAgICAgPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBiMGYxNCIvPgogICAgICA8ZyBzdHJva2U9IiMyNDMwNDEiIHN0cm9rZS13aWR0aD0iMSI+CiAgICAgICAgPGxpbmUgeDE9IjIwIiB5MT0iMjAwIiB4Mj0iODgwIiB5Mj0iMjAwIiAvPgogICAgICAgIDxsaW5lIHgxPSIyMCIgeTE9IjIwIiB4Mj0iMjAiIHkyPSIyMDAiIC8+CiAgICAgIDwvZz4KICAgICAgPHBhdGggZD0iTSAyMC4wIDE0Ny4wIEwgMTYzLjAgMTA3LjcgTCAzMDYuMCAxMDMuOSBMIDQ0OS4wIDE2NC4xIEwgNTkyLjAgMTczLjYgTCA3MzUuMCAxNTUuMiBMIDg3OC4wIDE0MS4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM0YWRlODAiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICAgIDxwYXRoIGQ9Ik0gMjAuMCAxNDcuMCBMIDE2My4wIDEwNy43IEwgMzA2LjAgMTAzLjkgTCA0NDkuMCAxNjQuMSBMIDU5Mi4wIDE3My42IEwgNzM1LjAgMTU1LjIgTCA4NzguMCAxNDEuMCBMIDg4MCAyMDAgTCAyMCAyMDAgWiIgZmlsbD0idXJsKCNsZykiIG9wYWNpdHk9IjAuOSIvPgogICAgICA8dGV4dCB4PSI4ODAiIHk9IjMyIiBmaWxsPSIjY2JkNWUxIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLEFyaWFsIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0iZW5kIj4yNSBrbSBWYWxsw6llcyDigJQgcHJvZmlsPC90ZXh0PgogICAgPC9zdmc+" />
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="course" id="c43">
+      <header>
+        <h3>43 km Volcans</h3>
+        <p class="meta">43 km • D+ 1 800 m • Barrières : 9 h</p>
+      </header>
+      <div class="course-grid">
+        <div class="course-info">
+          <p><strong>Départ :</strong> Dimanche 07:00</p>
+          <p>Parcours signature, crêtes, singles forestiers, vues 360°.</p>
+          <ul>
+            <li>Ravitaillements : tous les 8–12 km</li><li>Ravito final à l'arrivée</li>
+            <li>Matériel recommandé : 1.5 L d'eau, coupe-vent, couverture de survie, sifflet, téléphone</li>
+          </ul>
+          
+          <p class="buttons">
+            <a class="btn" href="#">Télécharger GPX</a>
+            <a class="btn" href="#reglement">Règlement</a>
+            <a class="btn" href="#roadbook">Roadbook PDF</a>
+          </p>
+        </div>
+        <div class="course-profile">
+          <img alt="Profil altimétrique — 43 km Volcans" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMjIwIiB2aWV3Qm94PSIwIDAgOTAwIDIyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSI0MyBrbSBWb2xjYW5zIOKAlCBwcm9maWwiPgogICAgICA8ZGVmcz4KICAgICAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNGFkZTgwIiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgICAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzIyYzU1ZSIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgICAgPC9saW5lYXJHcmFkaWVudD4KICAgICAgPC9kZWZzPgogICAgICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGIwZjE0Ii8+CiAgICAgIDxnIHN0cm9rZT0iIzI0MzA0MSIgc3Ryb2tlLXdpZHRoPSIxIj4KICAgICAgICA8bGluZSB4MT0iMjAiIHkxPSIyMDAiIHgyPSI4ODAiIHkyPSIyMDAiIC8+CiAgICAgICAgPGxpbmUgeDE9IjIwIiB5MT0iMjAiIHgyPSIyMCIgeTI9IjIwMCIgLz4KICAgICAgPC9nPgogICAgICA8cGF0aCBkPSJNIDIwLjAgMTMyLjAgTCAxNjMuMCA5NC43IEwgMzA2LjAgMTIyLjkgTCA0NDkuMCAxNDguMSBMIDU5Mi4wIDE3MC42IEwgNzM1LjAgMTU3LjIgTCA4NzguMCAxNDEuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGFkZTgwIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgICA8cGF0aCBkPSJNIDIwLjAgMTMyLjAgTCAxNjMuMCA5NC43IEwgMzA2LjAgMTIyLjkgTCA0NDkuMCAxNDguMSBMIDU5Mi4wIDE3MC42IEwgNzM1LjAgMTU3LjIgTCA4NzguMCAxNDEuMCBMIDg4MCAyMDAgTCAyMCAyMDAgWiIgZmlsbD0idXJsKCNsZykiIG9wYWNpdHk9IjAuOSIvPgogICAgICA8dGV4dCB4PSI4ODAiIHk9IjMyIiBmaWxsPSIjY2JkNWUxIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLEFyaWFsIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0iZW5kIj40MyBrbSBWb2xjYW5zIOKAlCBwcm9maWw8L3RleHQ+CiAgICA8L3N2Zz4=" />
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="course" id="crelais">
+      <header>
+        <h3>Relais 2 × 21,5 km</h3>
+        <p class="meta">2 × 21,5 km • D+ 1 800 m (cumul) • Barrières : 9 h (arrivée)</p>
+      </header>
+      <div class="course-grid">
+        <div class="course-info">
+          <p><strong>Départ :</strong> Dimanche 07:10</p>
+          <p>Deux semi‑marathons nature. Logistique simple, ambiance d'équipe.</p>
+          <ul>
+            <li>Ravitaillements : tous les 8–12 km</li><li>Ravito final à l'arrivée</li>
+            <li>Matériel recommandé : 1 L d'eau par relayeur, coupe-vent, téléphone</li>
+          </ul>
+          <p class='meta'><strong>Relais :</strong> Zone de passage au km 21,5 (Parking P2 — balisé).</p>
+          <p class="buttons">
+            <a class="btn" href="#">Télécharger GPX</a>
+            <a class="btn" href="#reglement">Règlement</a>
+            <a class="btn" href="#roadbook">Roadbook PDF</a>
+          </p>
+        </div>
+        <div class="course-profile">
+          <img alt="Profil altimétrique — Relais 2 × 21,5 km" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMjIwIiB2aWV3Qm94PSIwIDAgOTAwIDIyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJSZWxhaXMgMiDDlyAyMSw1IGttIOKAlCBwcm9maWwiPgogICAgICA8ZGVmcz4KICAgICAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNGFkZTgwIiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgICAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzIyYzU1ZSIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgICAgPC9saW5lYXJHcmFkaWVudD4KICAgICAgPC9kZWZzPgogICAgICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGIwZjE0Ii8+CiAgICAgIDxnIHN0cm9rZT0iIzI0MzA0MSIgc3Ryb2tlLXdpZHRoPSIxIj4KICAgICAgICA8bGluZSB4MT0iMjAiIHkxPSIyMDAiIHgyPSI4ODAiIHkyPSIyMDAiIC8+CiAgICAgICAgPGxpbmUgeDE9IjIwIiB5MT0iMjAiIHgyPSIyMCIgeTI9IjIwMCIgLz4KICAgICAgPC9nPgogICAgICA8cGF0aCBkPSJNIDIwLjAgMTQxLjAgTCAxNjMuMCAxMDEuNyBMIDMwNi4wIDEyNS45IEwgNDQ5LjAgMTU4LjEgTCA1OTIuMCAxNzEuNiBMIDczNS4wIDE2OC4yIEwgODc4LjAgMTIzLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhZGU4MCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgICAgPHBhdGggZD0iTSAyMC4wIDE0MS4wIEwgMTYzLjAgMTAxLjcgTCAzMDYuMCAxMjUuOSBMIDQ0OS4wIDE1OC4xIEwgNTkyLjAgMTcxLjYgTCA3MzUuMCAxNjguMiBMIDg3OC4wIDEyMy4wIEwgODgwIDIwMCBMIDIwIDIwMCBaIiBmaWxsPSJ1cmwoI2xnKSIgb3BhY2l0eT0iMC45Ii8+CiAgICAgIDx0ZXh0IHg9Ijg4MCIgeT0iMzIiIGZpbGw9IiNjYmQ1ZTEiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIHRleHQtYW5jaG9yPSJlbmQiPlJlbGFpcyAyIMOXIDIxLDUga20g4oCUIHByb2ZpbDwvdGV4dD4KICAgIDwvc3ZnPg==" />
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="course" id="c63">
+      <header>
+        <h3>63 km Ultra Light</h3>
+        <p class="meta">63 km • D+ 2 700 m • Barrières : 12 h</p>
+      </header>
+      <div class="course-grid">
+        <div class="course-info">
+          <p><strong>Départ :</strong> Dimanche 06:00</p>
+          <p>Grand parcours 2026 : sections techniques, crêtes aérées, ravitos renforcés.</p>
+          <ul>
+            <li>Ravitaillements : tous les 8–12 km</li><li>Ravito final à l'arrivée</li>
+            <li>Matériel recommandé : 2 L d'eau, coupe-vent, frontale si départ matinal sombre, couverture de survie, téléphone, réserve alimentaire (500 kcal)</li>
+          </ul>
+          
+          <p class="buttons">
+            <a class="btn" href="#">Télécharger GPX</a>
+            <a class="btn" href="#reglement">Règlement</a>
+            <a class="btn" href="#roadbook">Roadbook PDF</a>
+          </p>
+        </div>
+        <div class="course-profile">
+          <img alt="Profil altimétrique — 63 km Ultra Light" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMjIwIiB2aWV3Qm94PSIwIDAgOTAwIDIyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSI2MyBrbSBVbHRyYSBMaWdodCDigJQgcHJvZmlsIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJsZyIgeDE9IjAiIHgyPSIwIiB5MT0iMCIgeTI9IjEiPgogICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzRhZGU4MCIgc3RvcC1vcGFjaXR5PSIwLjM1Ii8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMyMmM1NWUiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDwvZGVmcz4KICAgICAgPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBiMGYxNCIvPgogICAgICA8ZyBzdHJva2U9IiMyNDMwNDEiIHN0cm9rZS13aWR0aD0iMSI+CiAgICAgICAgPGxpbmUgeDE9IjIwIiB5MT0iMjAwIiB4Mj0iODgwIiB5Mj0iMjAwIiAvPgogICAgICAgIDxsaW5lIHgxPSIyMCIgeTE9IjIwIiB4Mj0iMjAiIHkyPSIyMDAiIC8+CiAgICAgIDwvZz4KICAgICAgPHBhdGggZD0iTSAyMC4wIDEzMy4wIEwgMTYzLjAgMTE5LjcgTCAzMDYuMCAxMjUuOSBMIDQ0OS4wIDEzNS4xIEwgNTkyLjAgMTkxLjYgTCA3MzUuMCAxNjAuMiBMIDg3OC4wIDEzOS4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM0YWRlODAiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICAgIDxwYXRoIGQ9Ik0gMjAuMCAxMzMuMCBMIDE2My4wIDExOS43IEwgMzA2LjAgMTI1LjkgTCA0NDkuMCAxMzUuMSBMIDU5Mi4wIDE5MS42IEwgNzM1LjAgMTYwLjIgTCA4NzguMCAxMzkuMCBMIDg4MCAyMDAgTCAyMCAyMDAgWiIgZmlsbD0idXJsKCNsZykiIG9wYWNpdHk9IjAuOSIvPgogICAgICA8dGV4dCB4PSI4ODAiIHk9IjMyIiBmaWxsPSIjY2JkNWUxIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLEFyaWFsIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0iZW5kIj42MyBrbSBVbHRyYSBMaWdodCDigJQgcHJvZmlsPC90ZXh0PgogICAgPC9zdmc+" />
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="course" id="ckids">
+      <header>
+        <h3>Kids Obstacles</h3>
+        <p class="meta">Parcours ludiques • D+ — • Barrières : —</p>
+      </header>
+      <div class="course-grid">
+        <div class="course-info">
+          <p><strong>Départ :</strong> Dimanche 10:00 (créneaux)</p>
+          <p>Jeux gonflables encadrés par tranches d'âge. Espace sécurisé et zone parents.</p>
+          <ul>
+            <li>Point eau à la sortie et zone détente encadrée</li>
+            <li>Matériel recommandé : chaussures fermées, gourde nommée</li>
+          </ul>
+          
+          <p class="buttons">
+            <a class="btn" href="#">Télécharger GPX</a>
+            <a class="btn" href="#reglement">Règlement</a>
+            <a class="btn" href="#roadbook">Roadbook PDF</a>
+          </p>
+        </div>
+        <div class="course-profile">
+          <img alt="Profil altimétrique — Kids Obstacles" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iMjIwIiB2aWV3Qm94PSIwIDAgOTAwIDIyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJLaWRzIE9ic3RhY2xlcyDigJQgcHJvZmlsIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJsZyIgeDE9IjAiIHgyPSIwIiB5MT0iMCIgeTI9IjEiPgogICAgICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzRhZGU4MCIgc3RvcC1vcGFjaXR5PSIwLjM1Ii8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMyMmM1NWUiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDwvZGVmcz4KICAgICAgPHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iIzBiMGYxNCIvPgogICAgICA8ZyBzdHJva2U9IiMyNDMwNDEiIHN0cm9rZS13aWR0aD0iMSI+CiAgICAgICAgPGxpbmUgeDE9IjIwIiB5MT0iMjAwIiB4Mj0iODgwIiB5Mj0iMjAwIiAvPgogICAgICAgIDxsaW5lIHgxPSIyMCIgeTE9IjIwIiB4Mj0iMjAiIHkyPSIyMDAiIC8+CiAgICAgIDwvZz4KICAgICAgPHBhdGggZD0iTSAyMC4wIDE0MC4wIEwgMTYzLjAgMTIxLjcgTCAzMDYuMCA5Ny45IEwgNDQ5LjAgMTU4LjEgTCA1OTIuMCAxNzkuNiBMIDczNS4wIDE4My4yIEwgODc4LjAgMTI5LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhZGU4MCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICAgICAgPHBhdGggZD0iTSAyMC4wIDE0MC4wIEwgMTYzLjAgMTIxLjcgTCAzMDYuMCA5Ny45IEwgNDQ5LjAgMTU4LjEgTCA1OTIuMCAxNzkuNiBMIDczNS4wIDE4My4yIEwgODc4LjAgMTI5LjAgTCA4ODAgMjAwIEwgMjAgMjAwIFoiIGZpbGw9InVybCgjbGcpIiBvcGFjaXR5PSIwLjkiLz4KICAgICAgPHRleHQgeD0iODgwIiB5PSIzMiIgZmlsbD0iI2NiZDVlMSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9ImVuZCI+S2lkcyBPYnN0YWNsZXMg4oCUIHByb2ZpbDwvdGV4dD4KICAgIDwvc3ZnPg==" />
+        </div>
+      </div>
+    </section>
+    
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <h2>FAQ</h2>
+      <details><summary>Distances proposées</summary><p>3, 15, 25, 43, 63 km + relais 2×21,5 + Kids Obstacles. 2027 : Ultra de nuit + relais.</p></details>
+      <details><summary>Où récupérer mon dossard ?</summary><p>Halle des Sports de XXX, Avenue des Volcans, 63000 Clermont‑Ferrand. Samedi 14:00–19:00, Dimanche 05:00–08:30.</p></details>
+      <details><summary>Numéro d'urgence sur le dossard ?</summary><p>Oui, <strong>06 12 34 56 78</strong> imprimé sur chaque dossard et rappelé sur le roadbook.</p></details>
+      <details><summary>Écoresponsabilité</summary><p>Gobelet perso, tri, balisage responsable, zones sensibles protégées.</p></details>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <h2>Contact organisateur</h2>
+      <div class="cards">
+        <div class="card">
+          <figure><img alt="Organisation" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMTQwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgxNDAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPk9yZ2FuaXNhdGlvbjwvdGV4dD4KICAgIDwvc3ZnPg=="></figure>
+          <div class="inner">
+            <h3>Équipe Organisation</h3>
+            <p class="meta">Email : <a href="mailto:contact@goat-trail.fr">contact@goat-trail.fr</a><br>Tél : <a href="tel:+33612345678">+33 6 12 34 56 78</a></p>
+            <p>Demande presse, partenaires, bénévoles, groupes.</p>
+          </div>
+        </div>
+        <form class="card" onsubmit="event.preventDefault();alert('Merci ! Nous revenons vers vous rapidement.')">
+          <figure><img alt="Formulaire de contact" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMTUwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgxNTAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPkNvbnRhY3Q8L3RleHQ+CiAgICA8L3N2Zz4="></figure>
+          <div class="inner">
+            <h3>Écrire un message</h3>
+            <label>Nom<br><input required style="width:100%"/></label>
+            <label>Email<br><input type="email" required style="width:100%"/></label>
+            <label>Message<br><textarea required rows="4" style="width:100%"></textarea></label>
+            <button class="cta primary" type="submit">Envoyer</button>
+          </div>
+        </form>
+        <div class="card">
+          <figure><img alt="Newsletter" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjAiIHkxPSIwIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSJoc2woMTYwLDQ1JSwyMiUpIi8+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgxNjAsNDUlLDEyJSkiLz4KICAgICAgICA8L2xpbmVhckdyYWRpZW50PgogICAgICA8L2RlZnM+CiAgICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiLz4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LC4yNSkiIHN0cm9rZS13aWR0aD0iMyI+CiAgICAgICAgPHBhdGggZD0iTTUwIDUyMCBMMjAwIDQyMCBMMjgwIDQ2MCBMMzYwIDM4MCBMNDgwIDQzMCBMNjAwIDM1MCBMNzYwIDQyMCBMODIwIDM5MCBMOTUwIDQyMCIgLz4KICAgICAgICA8cGF0aCBkPSJNNTAgNTYwIEwyMjAgNTAwIEwzMDAgNTIwIEw0MjAgNDgwIEw1MjAgNTIwIEw3MDAgNDcwIEw4MjAgNTAwIEw5NTAgNDgwIiAvPgogICAgICA8L2c+CiAgICAgIDxjaXJjbGUgY3g9IjY1MCIgY3k9IjEyMCIgcj0iNDAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjIyKSIvPgogICAgICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICAgICAgZm9udC1mYW1pbHk9InN5c3RlbS11aSxBcmlhbCIgZm9udC1zaXplPSI0OCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOTUiPk5ld3NsZXR0ZXI8L3RleHQ+CiAgICA8L3N2Zz4="></figure>
+          <div class="inner">
+            <h3>Newsletter coureurs</h3>
+            <p class="meta">Recevez les infos pratiques et dernières actus.</p>
+            <form onsubmit="event.preventDefault();alert('Inscription newsletter enregistrée.')">
+              <label>Email<br><input type="email" required style="width:100%"></label>
+              <button class="cta" type="submit">S'abonner</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <strong style="color:var(--text)">GOAT Trail</strong>
+      <p class="meta">© GOAT — Édition 2026. Mentions légales · RGPD · Règlement.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const el=document.getElementById('countdown');
+      const target=new Date('2026-06-07T07:00:00+02:00').getTime();
+      function tick(){
+        const d=target-Date.now();
+        if(d<=0){el.textContent='Jour J !';return;}
+        const days=Math.floor(d/86400000), h=Math.floor(d%86400000/3600000), m=Math.floor(d%3600000/60000);
+        el.textContent=`J-${days} • ${h}h${String(m).padStart(2,'0')}`;
+        setTimeout(tick,60000);
+      }
+      tick();
+    })();
+  </script>
+</body>
+</html>
